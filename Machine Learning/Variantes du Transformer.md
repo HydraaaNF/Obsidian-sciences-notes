@@ -64,7 +64,15 @@ flowchart TB
         B3 --> C3["Linear puis Softmax"]
         C3 --> D3["Output Probabilities"]
     end
+    classDef seul fill:#e7e0f5,stroke:#6f42c1,color:#000
+    classDef unilateral fill:#d8f5d8,stroke:#1e7b34,color:#000
+    classDef couple fill:#fff3cd,stroke:#997404,color:#000
+    class I1,A1,B1,C1,D1 seul
+    class I2,A2,B2,C2,D2 unilateral
+    class I3,A3,B3,C3,D3 couple
 ```
+
+Chaque famille porte sa teinte : l'encodeur seul en violet, le décodeur seul en vert, l'encodeur-décodeur en ambre.
 
 # Propriétés
 

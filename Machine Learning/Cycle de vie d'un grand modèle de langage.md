@@ -12,7 +12,7 @@ Le cycle de vie d'un grand modèle de langage enchaîne la conception, l'entraî
 Un pipeline de données alimente le modèle pré-entraîné et les modèles adaptés; il couvre la collecte, la curation et la génération de données synthétiques.
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["LLM design"] --> P["pretrained"]
     P --> F["instruct finetuned"]
     F --> A["aligned"]
@@ -22,10 +22,21 @@ flowchart LR
     DP["data pipeline"] --> P
     DP --> AD["adapted"]
     AD --> S
-    C["pruned, compressed, distilled"] --> S
+    C["pruned,<br/>compressed,<br/>distilled"] --> S
     M["merged"] --> S
     L["LLMaaS"] --> S
+    A ~~~ C
+    C ~~~ M
+    M ~~~ L
+    classDef chaine fill:#fff3cd,stroke:#997404,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    classDef voie fill:#d8f5d8,stroke:#1e7b34,color:#000
+    class D,P,F,A,S chaine
+    class U,E sortie
+    class DP,AD,C,M,L voie
 ```
+
+Sur le schéma, la chaîne principale est en ambre, les quatre voies parallèles qui mènent à la diffusion en vert et les deux débouchés en bleu.
 
 Les contraintes de conception et le paysage des modèles disponibles sont détaillés dans [[État de l'art des grands modèles de langage]].
 

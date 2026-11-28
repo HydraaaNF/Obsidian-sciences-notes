@@ -38,7 +38,17 @@ flowchart TB
     R2 --> L["Linear"]
     L --> SM["Softmax"]
     SM --> OP["Output Probabilities"]
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef bloc fill:#fff3cd,stroke:#997404,color:#000
+    classDef norme fill:#e9ecef,stroke:#495057,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class O,PE entree
+    class OE,MMA,FF bloc
+    class S,R1,R2 norme
+    class L,SM,OP sortie
 ```
+
+Sur le schéma, l'entrée et l'encodage positionnel sont en rouge, l'embedding, l'attention masquée et le feed-forward en ambre, la somme et les `Add & Norm` en gris, la tête de sortie en bleu.
 
 Chaque sous-couche est contournée par une connexion résiduelle avant son `Add & Norm`. Le bloc compris entre les deux `Add & Norm` se répète à l'identique dans toute la profondeur du modèle.
 

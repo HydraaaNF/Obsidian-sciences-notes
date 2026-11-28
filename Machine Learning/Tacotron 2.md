@@ -33,7 +33,7 @@ Le pipeline de synthèse enchaîne dix composants :
 Le déroulé complet, du texte aux échantillons audio :
 
 ```mermaid
-graph LR
+graph TB
   T["Input Text"] --> E["Character Embedding"]
   E --> C["3 Conv Layers"]
   C --> B["Bidirectional LSTM"]
@@ -49,7 +49,21 @@ graph LR
   M --> S
   S --> W["WaveNet MoL"]
   W --> O["Waveform Samples"]
+  classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+  classDef encodeur fill:#fff3cd,stroke:#997404,color:#000
+  classDef attention fill:#e7e0f5,stroke:#6f42c1,color:#000
+  classDef decodeur fill:#d8f5d8,stroke:#1e7b34,color:#000
+  classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+  classDef somme fill:#e9ecef,stroke:#495057,color:#000
+  class T entree
+  class E,C,B encodeur
+  class A attention
+  class P,L,LP,LS,PN,W decodeur
+  class M,O sortie
+  class S somme
 ```
+
+Sur le schéma, le texte est en rouge, l'encodeur en ambre, l'attention en violet, le décodeur, le post-net et le vocodeur en vert, le spectrogramme et la forme d'onde en bleu, la somme résiduelle en gris.
 
 Le texte passe par un Character Embedding, puis 3 Conv Layers et un Bidirectional LSTM. Le décodeur est constitué de 2 LSTM Layers reliées à une Location Sensitive Attention. Une Linear Projection produit la mél-spectrogramme et le Stop Token. La mél-spectrogramme prédite est affinée par un 5 Conv Layer Post-Net, ajouté en résiduel. Le modèle WaveNet MoL convertit enfin la mél-spectrogramme en échantillons de forme d'onde.
 

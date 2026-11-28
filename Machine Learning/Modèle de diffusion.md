@@ -23,7 +23,15 @@ En pratique, le processus compte des centaines ou des milliers d'étapes, et non
 graph LR
     X0["x₀ image nette"] -->|"ajout de bruit"| XT["x_T bruit pur"]
     XT -->|"retrait de bruit"| X0B["x₀ image reconstruite"]
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef bruit fill:#e9ecef,stroke:#495057,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class X0 entree
+    class XT bruit
+    class X0B sortie
 ```
+
+Sur le schéma, l'image de départ est en rouge, l'état de bruit pur en gris et l'image reconstruite en bleu ; les deux flèches portent le sens du processus direct puis de son inversion.
 
 # Algorithme
 

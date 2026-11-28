@@ -19,7 +19,7 @@ Les sorties des deux modèles remontent à la fois vers **Decision** et vers **C
 Combination produit la sortie finale $\hat{y}$.
 
 ```mermaid
-flowchart LR
+flowchart TB
   x["x"] --> M1["Model 1"]
   x --> M2["Model 2"]
   x --> D["Decision"]
@@ -29,7 +29,19 @@ flowchart LR
   M2 --> C
   D --> C
   C --> y["ŷ"]
+  classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+  classDef modele fill:#d8f5d8,stroke:#1e7b34,color:#000
+  classDef decision fill:#e7e0f5,stroke:#6f42c1,color:#000
+  classDef combinaison fill:#fff3cd,stroke:#997404,color:#000
+  classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+  class x entree
+  class M1,M2 modele
+  class D decision
+  class C combinaison
+  class y sortie
 ```
+
+Sur le schéma, l'entrée est en rouge, les modèles en vert, la décision en violet, la combinaison en ambre et la sortie en bleu ; les deux modèles alimentent à la fois la décision et la combinaison.
 
 ## Deux modèles
 

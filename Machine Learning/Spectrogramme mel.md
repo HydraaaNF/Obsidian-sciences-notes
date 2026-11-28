@@ -58,6 +58,16 @@ graph LR
   TAC --> MEL["Spectrogramme mel, 80 bandes"]
   MEL --> WN["WaveNet vocodeur"]
   WN --> A["Audio 16 kHz"]
+  classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+  classDef modele fill:#fff3cd,stroke:#997404,color:#000
+  classDef representation fill:#d8f5d8,stroke:#1e7b34,color:#000
+  classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+  class T entree
+  class TAC,WN modele
+  class MEL representation
+  class A sortie
 ```
+
+Sur le schéma, le texte est en rouge, les deux modèles en ambre, le spectrogramme en vert et l'audio produit en bleu.
 
 Le spectrogramme joue ainsi le rôle d'une représentation intermédiaire compacte : plusieurs centaines d'échantillons audio par trame sont remplacés par $80$ coefficients, ce qui allège la séquence à modéliser pour le modèle texte vers mel.

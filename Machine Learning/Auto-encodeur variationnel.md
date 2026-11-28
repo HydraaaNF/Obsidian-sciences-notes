@@ -21,7 +21,7 @@ Trois éléments composent le modèle.
 | Décodeur probabiliste | Reconstruit $\hat{\mathbf{x}}$ depuis $\mathbf{z}$ |
 
 ```mermaid
-flowchart LR
+flowchart TB
   X["x"] --> E["Encodeur probabiliste"]
   E --> MU["μ"]
   E --> SIG["σ"]
@@ -30,7 +30,20 @@ flowchart LR
   SIG --> Z
   Z --> D["Décodeur probabiliste"]
   D --> XH["x̂"]
+  classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+  classDef bloc fill:#fff3cd,stroke:#997404,color:#000
+  classDef parametre fill:#d8f5d8,stroke:#1e7b34,color:#000
+  classDef bruit fill:#e7e0f5,stroke:#6f42c1,color:#000
+  classDef latent fill:#d8f5d8,stroke:#1e7b34,color:#000
+  classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+  class X entree
+  class E,D bloc
+  class MU,SIG,Z parametre
+  class EPS bruit
+  class XH sortie
 ```
+
+Sur le schéma, l'entrée est en rouge, l'encodeur et le décodeur en ambre, les paramètres de la loi et le latent tiré en vert, le bruit $\boldsymbol{\varepsilon}$ en violet et la reconstruction en bleu.
 
 L'échantillonneur intercale un tirage entre l'encodeur et le décodeur : $\mathbf{z}$ est tiré dans $q(\mathbf{z} \mid \mathbf{x})$, puis le [[Décodeur génératif|décodeur]] produit la reconstruction $\hat{\mathbf{x}}$.
 

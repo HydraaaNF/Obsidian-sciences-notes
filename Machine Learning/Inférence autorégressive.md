@@ -47,13 +47,23 @@ Schéma de génération pour $R = 4$ :
 Les cases grises, positions $1$ à $4$, forment le bruit initial. Les cases orangées, positions $5$ à $10$, sont les échantillons déjà produits. Les cases pointillées, positions $11$ et $12$, sont les positions restant à prédire, une par une. Les images successives du schéma avancent la fenêtre d'un seul échantillon.
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["fenêtre : x(t−R) … x(t−1)"] --> N["réseau"]
     N --> P["loi conditionnelle p(xₜ | fenêtre)"]
     P --> T["tirage de xₜ"]
     T --> A["ajout à la séquence"]
     A -->|"la fenêtre avance d'un échantillon"| W
+    classDef fenetre fill:#d8f5d8,stroke:#1e7b34,color:#000
+    classDef reseau fill:#fff3cd,stroke:#997404,color:#000
+    classDef loi fill:#e7e0f5,stroke:#6f42c1,color:#000
+    classDef tirage fill:#e9ecef,stroke:#495057,color:#000
+    class W,A fenetre
+    class N reseau
+    class P loi
+    class T tirage
 ```
+
+Sur le schéma, la fenêtre et la séquence en construction sont en vert, le réseau en ambre, la loi conditionnelle en violet et le tirage en gris.
 
 Pour tirer $x_{11}$, le réseau lit les quatre échantillons précédents :
 

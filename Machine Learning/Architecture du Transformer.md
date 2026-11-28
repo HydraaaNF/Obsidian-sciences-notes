@@ -66,7 +66,17 @@ flowchart TB
     R5 --> LIN["Linear"]
     LIN --> SM["Softmax"]
     SM --> OP["Output Probabilities"]
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef bloc fill:#fff3cd,stroke:#997404,color:#000
+    classDef norme fill:#e9ecef,stroke:#495057,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class I,O,PE1,PE2 entree
+    class IE,OE,MHA1,MMA,XA,FF1,FF2 bloc
+    class S1,S2,R1,R2,R3,R4,R5 norme
+    class LIN,SM,OP sortie
 ```
+
+Sur le schéma, les entrées et l'encodage positionnel sont en rouge, les couches d'embedding, d'attention et feed-forward en ambre, les sommes et les `Add & Norm` en gris, la tête de sortie en bleu.
 
 Le trajet d'un lot de jetons se lit ainsi :
 

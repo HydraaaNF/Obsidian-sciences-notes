@@ -18,7 +18,17 @@ flowchart LR
     A --> Y["valeurs cibles prédites"]
     Y --> C["fonction de coût"]
     T["valeurs cibles observées"] --> C
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef architecture fill:#fff3cd,stroke:#997404,color:#000
+    classDef prediction fill:#d8f5d8,stroke:#1e7b34,color:#000
+    classDef cout fill:#e7e0f5,stroke:#6f42c1,color:#000
+    class X,T entree
+    class A architecture
+    class Y prediction
+    class C cout
 ```
+
+Sur le schéma, les entrées et les cibles observées sont en rouge, l'architecture en ambre, les prédictions en vert et la fonction de coût en violet, qui compare prédictions et cibles.
 
 Le choix d'architecture peut reprendre une forme déjà éprouvée, par exemple le [[Perceptron multicouche]] ; le choix de la fonction de coût se lit avec les notions de [[Métrique et fonction de perte]].
 

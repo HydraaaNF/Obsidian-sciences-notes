@@ -51,7 +51,19 @@ flowchart LR
     U --> ZF["latent final z"]
     ZF --> DEC["décodeur D"]
     DEC --> XR["reconstruction x tilde"]
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef encodeur fill:#fff3cd,stroke:#997404,color:#000
+    classDef latent fill:#d8f5d8,stroke:#1e7b34,color:#000
+    classDef diffusion fill:#e7e0f5,stroke:#6f42c1,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class X,COND entree
+    class E,DEC encodeur
+    class Z,ZF latent
+    class DIF,U diffusion
+    class XR sortie
 ```
+
+Sur le schéma, l'image et le conditionnement sont en rouge, l'encodeur et le décodeur en ambre, les latents en vert, le processus de diffusion et le réseau de débruitage en violet et la reconstruction en bleu.
 
 # Interprétation
 

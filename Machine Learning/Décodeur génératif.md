@@ -24,7 +24,21 @@ graph LR
     Z --> D["D"]
     ZE --> D
     D --> Y["y (par exemple une image)"]
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef loi fill:#e7e0f5,stroke:#6f42c1,color:#000
+    classDef tirage fill:#e9ecef,stroke:#495057,color:#000
+    classDef latent fill:#d8f5d8,stroke:#1e7b34,color:#000
+    classDef bloc fill:#fff3cd,stroke:#997404,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class X entree
+    class P loi
+    class S tirage
+    class Z,ZE latent
+    class E,D bloc
+    class Y sortie
 ```
+
+Sur le schéma, l'entrée est en rouge, la loi latente en violet, le tirage en gris, les latents en vert, l'encodeur et le décodeur en ambre et la sortie en bleu.
 
 Dans le premier régime, c'est la loi de $\mathbf{z}$ qui porte la variabilité des sorties ; dans le second, c'est l'entrée $\mathbf{x}$ qui la porte, l'encodeur jouant le rôle d'un simple convertisseur.
 

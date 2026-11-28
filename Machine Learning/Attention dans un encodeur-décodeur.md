@@ -18,7 +18,19 @@ flowchart LR
     pond --> c["vecteur de contexte c_t"]
     c --> dec["décodeur"]
     d --> dec
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef bloc fill:#fff3cd,stroke:#997404,color:#000
+    classDef etat fill:#d8f5d8,stroke:#1e7b34,color:#000
+    classDef poids fill:#e7e0f5,stroke:#6f42c1,color:#000
+    classDef contexte fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class x entree
+    class enc,f,dec bloc
+    class h,d etat
+    class a poids
+    class pond,c contexte
 ```
+
+Sur le schéma, l'entrée est en rouge, l'encodeur, la fonction et le décodeur en ambre, les états cachés en vert, les poids d'attention en violet et le contexte en bleu.
 
 # Définition
 

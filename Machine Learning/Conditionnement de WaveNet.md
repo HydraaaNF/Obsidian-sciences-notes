@@ -33,7 +33,21 @@ graph BT
   C --> S3["Somme"]
   X --> S3
   S3 --> X2["x′"]
+  classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+  classDef conditionnement fill:#e7e0f5,stroke:#6f42c1,color:#000
+  classDef convolution fill:#fff3cd,stroke:#997404,color:#000
+  classDef operation fill:#e9ecef,stroke:#495057,color:#000
+  classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+  classDef etat fill:#d8f5d8,stroke:#1e7b34,color:#000
+  class X entree
+  class H conditionnement
+  class CX,CH,C convolution
+  class S1,S2,S3,T,G,P operation
+  class Y sortie
+  class X2 etat
 ```
+
+Sur le schéma, l'entrée audio est en rouge, le conditionnement en violet, les convolutions en ambre, les sommes, activations et produits en gris, la sortie en bleu et l'état réinjecté en vert.
 
 # Définition
 

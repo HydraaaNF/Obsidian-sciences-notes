@@ -48,7 +48,7 @@ Les deux distributions sont moyennées avec le poids donné par la décision, co
 $$\mathbb{P}(w) = p_{\text{gen}}\,\mathbb{P}_{\text{vocab}}(w) + (1 - p_{\text{gen}})\sum_{i\,:\,x_i=w} a_i$$
 
 ```mermaid
-flowchart LR
+flowchart TB
   x["x"] --> G["Générer"]
   x --> C["Copier"]
   x --> P["p_gen"]
@@ -56,7 +56,19 @@ flowchart LR
   C --> K
   P --> K
   K --> y["ŷ"]
+  classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+  classDef modele fill:#d8f5d8,stroke:#1e7b34,color:#000
+  classDef decision fill:#e7e0f5,stroke:#6f42c1,color:#000
+  classDef combinaison fill:#fff3cd,stroke:#997404,color:#000
+  classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+  class x entree
+  class G,C modele
+  class P decision
+  class K combinaison
+  class y sortie
 ```
+
+Sur le schéma, l'entrée est en rouge, les deux modèles en vert, la porte de décision en violet, la combinaison en ambre et la sortie en bleu.
 
 # Interprétation
 

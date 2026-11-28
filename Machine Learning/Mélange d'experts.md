@@ -11,7 +11,7 @@ C'est la forme routée de la [[Combinaison de modèles|combinaison de modèles]]
 L'entrée $\mathbf{x}$ alimente simultanément les $E$ experts et le routeur ; les sorties des experts et la décision du routeur convergent vers la combinaison qui produit $\hat{y}$.
 
 ```mermaid
-flowchart LR
+flowchart TB
   x["x"] --> E1["Expert 1"]
   x --> EE["Expert E"]
   x --> R["Router"]
@@ -21,7 +21,19 @@ flowchart LR
   E1 --> C
   EE --> C
   C --> y["ŷ"]
+  classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+  classDef expert fill:#d8f5d8,stroke:#1e7b34,color:#000
+  classDef routeur fill:#e7e0f5,stroke:#6f42c1,color:#000
+  classDef combinaison fill:#fff3cd,stroke:#997404,color:#000
+  classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+  class x entree
+  class E1,EE expert
+  class R routeur
+  class C combinaison
+  class y sortie
 ```
+
+Sur le schéma, l'entrée est en rouge, les experts en vert, le routeur en violet, la combinaison en ambre et la sortie en bleu ; le routeur relit les sorties des experts pour calculer leurs poids.
 
 Le routeur calcule une distribution de poids sur les experts :
 

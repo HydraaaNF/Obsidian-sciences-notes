@@ -17,7 +17,7 @@ $$\cos(u,v) = \frac{u^\top v}{\|u\|\,\|v\|}$$
 L'encodeur est entraîné sur des **paires de phrases** : deux phrases de sens proche doivent produire des vecteurs proches.
 
 ```mermaid
-flowchart LR
+flowchart TB
   p1["How tall is the Eiffel Tower?"] --> e1["BERT encoder"]
   p2["The Eiffel Tower is 330 m."] --> e2["BERT encoder"]
   e1 --> o1["sorties o_i"]
@@ -26,7 +26,19 @@ flowchart LR
   o2 --> v["v = moyenne"]
   u --> cos["cos(u, v) = 0,83"]
   v --> cos
+  classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+  classDef bloc fill:#fff3cd,stroke:#997404,color:#000
+  classDef etat fill:#d8f5d8,stroke:#1e7b34,color:#000
+  classDef pool fill:#e7e0f5,stroke:#6f42c1,color:#000
+  classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+  class p1,p2 entree
+  class e1,e2 bloc
+  class o1,o2 etat
+  class u,v pool
+  class cos sortie
 ```
+
+Sur le schéma, les deux phrases sont en rouge, l'encodeur partagé en ambre, ses sorties en vert, la moyenne en violet et la similarité en bleu.
 
 # Interprétation
 

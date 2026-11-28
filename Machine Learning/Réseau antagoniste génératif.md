@@ -13,13 +13,23 @@ L'entraînement consiste en deux optimisations menées en parallèle :
 - le générateur cherche à maximiser l'erreur de classification du discriminateur.
 
 ```mermaid
-graph LR
+graph TB
     Z["z aléatoire"] --> G["G"]
     G --> F["échantillon artificiel"]
     F --> D["D"]
     X["données réelles"] --> D
     D --> O["réel ou artificiel"]
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef modele fill:#fff3cd,stroke:#997404,color:#000
+    classDef echantillon fill:#d8f5d8,stroke:#1e7b34,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class Z,X entree
+    class G,D modele
+    class F echantillon
+    class O sortie
 ```
+
+Sur le schéma, les deux entrées sont en rouge, le générateur et le discriminateur en ambre, l'échantillon produit en vert et le verdict en bleu.
 
 # Modèle
 
