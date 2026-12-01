@@ -14,65 +14,82 @@ Les trois partagent la même tête de sortie : une couche linéaire, un softmax,
 
 ## Encodeur-décodeur
 
-- l'encodeur occupe la partie gauche, le décodeur la partie droite
 - `Inputs`, puis `Input Embedding` additionné au `Positional Encoding`
-- $N$ blocs d'encodeur : `Multi-Head Attention`, `Add & Norm`, `Feed Forward`, `Add & Norm`
+- $N$ blocs d'encodeur : `Multi-Head Attention`, [[Normalisation de couche|Add & Norm]], `Feed Forward`, [[Normalisation de couche|Add & Norm]]
 - `Outputs (shifted right)`, puis `Output Embedding` additionné au `Positional Encoding`
-- $N$ blocs de décodeur : `Masked Multi-Head Attention`, `Add & Norm`, `Multi-Head Attention` croisée, `Add & Norm`, `Feed Forward`, `Add & Norm`
+- $N$ blocs de décodeur : `Masked Multi-Head Attention`, [[Normalisation de couche|Add & Norm]], `Multi-Head Attention` croisée, [[Normalisation de couche|Add & Norm]], `Feed Forward`, [[Normalisation de couche|Add & Norm]]
 - `Linear`, `Softmax`, `Output Probabilities`
 
-Chaque sous-couche est entourée d'une connexion résiduelle suivie d'une normalisation, voir [[Connexions résiduelles]]. L'attention croisée du décodeur reçoit la sortie de l'encodeur comme clés et valeurs, détail repris dans [[Architecture du Transformer]]. Le masquage de la première attention du décodeur empêche d'accéder aux positions futures, voir [[Masque causal]].
+Chaque sous-couche est entourée d'une connexion résiduelle suivie d'une normalisation, voir [[Connexions résiduelles]]. L'attention croisée du décodeur reçoit la sortie de l'encodeur comme clés et valeurs, voir [[Attention croisée]]. Le masquage de la première attention du décodeur empêche d'accéder aux positions futures, voir [[Masque causal]].
 
 ## Encodeur seul
 
 La pile d'encodage est conservée telle quelle, sans décodeur ni attention croisée.
 
 - `Inputs`, puis `Input Embedding` additionné au `Positional Encoding`
-- $N$ blocs de `Multi-Head Attention`, `Add & Norm`, `Feed Forward`, `Add & Norm`
+- $N$ blocs de `Multi-Head Attention`, [[Normalisation de couche|Add & Norm]], `Feed Forward`, [[Normalisation de couche|Add & Norm]]
 - `Linear`, `Softmax`, `Output Probabilities`
+
+```mermaid
+flowchart BT
+    I1["Inputs"] --> IE1["Input Embedding"]
+    PE1["Positional Encoding"] --> S1(("$$\oplus$$"))
+    IE1 --> S1
+    subgraph N1["bloc répété N fois"]
+        direction BT
+        MHA1["Multi-Head Attention"] --> R1["Add & Norm"] --> FF1["Feed Forward"] --> R2["Add & Norm"]
+    end
+    S1 --> MHA1
+    S1 --> R1
+    R1 --> R2
+    R2 --> L1["Linear"] --> SM1["Softmax"] --> OP1["Output Probabilities"]
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef bloc fill:#fff3cd,stroke:#997404,color:#000
+    classDef norme fill:#e9ecef,stroke:#495057,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class I1,PE1 entree
+    class IE1,MHA1,FF1 bloc
+    class S1,R1,R2 norme
+    class L1,SM1,OP1 sortie
+```
+
+La lecture suit la source : l'entrée et l'encodage positionnel, en rouge, se rejoignent au cercle $\oplus$ ; le cadre gris enclot le bloc répété $N$ fois, dont chaque sous-couche est contournée par sa [[Connexions résiduelles|connexion résiduelle]] avant son `Add & Norm` ; la tête de sortie, en bleu, termine la pile.
 
 ## Décodeur seul
 
 La pile de décodage est conservée seule : son attention croisée disparaît, faute d'encodeur en amont.
 
 - `Outputs (shifted right)`, puis `Output Embedding` additionné au `Positional Encoding`
-- $N$ blocs de `Masked Multi-Head Attention`, `Add & Norm`, `Feed Forward`, `Add & Norm`
+- $N$ blocs de `Masked Multi-Head Attention`, [[Normalisation de couche|Add & Norm]], `Feed Forward`, [[Normalisation de couche|Add & Norm]]
 - même tête `Linear`, `Softmax`, `Output Probabilities`
 
-## Les trois piles
-
 ```mermaid
-flowchart TB
-    subgraph EO["Encodeur seul : BERT"]
-        direction TB
-        I1["Inputs"] --> A1["Input Embedding + Positional Encoding"]
-        A1 --> B1["Multi-Head Attention, Add & Norm, Feed Forward, Add & Norm, N fois"]
-        B1 --> C1["Linear puis Softmax"]
-        C1 --> D1["Output Probabilities"]
+flowchart BT
+    I2["Outputs shifted right"] --> IE2["Output Embedding"]
+    PE2["Positional Encoding"] --> S2(("$$\oplus$$"))
+    IE2 --> S2
+    subgraph N2["bloc répété N fois"]
+        direction BT
+        MHA2["Masked Multi-Head Attention"] --> R3["Add & Norm"] --> FF2["Feed Forward"] --> R4["Add & Norm"]
     end
-    subgraph DO["Décodeur seul : GPT"]
-        direction TB
-        I2["Outputs shifted right"] --> A2["Output Embedding + Positional Encoding"]
-        A2 --> B2["Masked Multi-Head Attention, Add & Norm, Feed Forward, Add & Norm, N fois"]
-        B2 --> C2["Linear puis Softmax"]
-        C2 --> D2["Output Probabilities"]
-    end
-    subgraph ED["Encodeur-décodeur : T5"]
-        direction TB
-        I3["Inputs"] --> A3["Encodeur, N blocs"]
-        A3 --> B3["Décodeur, N blocs"]
-        B3 --> C3["Linear puis Softmax"]
-        C3 --> D3["Output Probabilities"]
-    end
-    classDef seul fill:#e7e0f5,stroke:#6f42c1,color:#000
-    classDef unilateral fill:#d8f5d8,stroke:#1e7b34,color:#000
-    classDef couple fill:#fff3cd,stroke:#997404,color:#000
-    class I1,A1,B1,C1,D1 seul
-    class I2,A2,B2,C2,D2 unilateral
-    class I3,A3,B3,C3,D3 couple
+    S2 --> MHA2
+    S2 --> R3
+    R3 --> R4
+    R4 --> L2["Linear"] --> SM2["Softmax"] --> OP2["Output Probabilities"]
+    classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
+    classDef bloc fill:#fff3cd,stroke:#997404,color:#000
+    classDef norme fill:#e9ecef,stroke:#495057,color:#000
+    classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000
+    class I2,PE2 entree
+    class IE2,MHA2,FF2 bloc
+    class S2,R3,R4 norme
+    class L2,SM2,OP2 sortie
 ```
 
-Chaque famille porte sa teinte : l'encodeur seul en violet, le décodeur seul en vert, l'encodeur-décodeur en ambre.
+La pile est identique à celle de BERT, aux couleurs près : seule la case d'attention change de nom, `Masked Multi-Head Attention` au lieu de `Multi-Head Attention`. C'est la seule différence entre les deux familles, et elle suffit à rendre GPT causal et autorégressif.
+
+L'encodeur-décodeur conserve les deux piles en colonnes, avec l'attention croisée du décodeur qui lit la sortie de l'encodeur : c'est la structure décrite dans [[Architecture du Transformer]].
+
 
 # Propriétés
 

@@ -12,15 +12,15 @@ Une image en couleurs de $32 \times 32$ pixels a pour forme $(3, 32, 32)$ : troi
 flowchart LR
     subgraph E["entrée : 3 canaux"]
         direction TB
-        e1["canal 1 : 32 × 32"]
-        e2["canal 2 : 32 × 32"]
-        e3["canal 3 : 32 × 32"]
+        e1["canal 1 : $$32 \times 32$$"]
+        e2["canal 2 : $$32 \times 32$$"]
+        e3["canal 3 : $$32 \times 32$$"]
     end
     subgraph S["sortie : 16 canaux"]
         direction TB
-        s1["canal 1 : 32 × 32"]
-        s2["canal 2 : 32 × 32"]
-        s3["canal 16 : 32 × 32"]
+        s1["canal 1 : $$32 \times 32$$"]
+        s2["canal 2 : $$32 \times 32$$"]
+        s3["canal 16 : $$32 \times 32$$"]
     end
     E -->|"un canal par filtre"| S
 ```

@@ -71,20 +71,20 @@ Chaque $g_i$ se calcule à partir de $h_i$ et de $g_{i-1}$ : la seconde couche n
 
 ```mermaid
 flowchart LR
-    x1["x₁"] --> a1["cellule<br/>couche 1"]
-    x2["x₂"] --> a2["cellule<br/>couche 1"]
-    x3["x₃"] --> a3["cellule<br/>couche 1"]
-    h0["h₀"] --> a1
-    a1 -->|"h₁"| a2
-    a2 -->|"h₂"| a3
-    a3 --> h3["h₃"]
-    a1 -.->|"h₁"| b1["cellule<br/>couche 2"]
-    a2 -.->|"h₂"| b2["cellule<br/>couche 2"]
-    a3 -.->|"h₃"| b3["cellule<br/>couche 2"]
-    g0["g₀"] --> b1
-    b1 -->|"g₁"| b2
-    b2 -->|"g₂"| b3
-    b3 --> g3["g₃"]
+    x1["$$x_1$$"] --> a1["cellule<br/>couche 1"]
+    x2["$$x_2$$"] --> a2["cellule<br/>couche 1"]
+    x3["$$x_3$$"] --> a3["cellule<br/>couche 1"]
+    h0["$$h_0$$"] --> a1
+    a1 -->|"$$h_1$$"| a2
+    a2 -->|"$$h_2$$"| a3
+    a3 --> h3["$$h_3$$"]
+    a1 -.->|"$$h_1$$"| b1["cellule<br/>couche 2"]
+    a2 -.->|"$$h_2$$"| b2["cellule<br/>couche 2"]
+    a3 -.->|"$$h_3$$"| b3["cellule<br/>couche 2"]
+    g0["$$g_0$$"] --> b1
+    b1 -->|"$$g_1$$"| b2
+    b2 -->|"$$g_2$$"| b3
+    b3 --> g3["$$g_3$$"]
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef memoire fill:#d8f5d8,stroke:#1e7b34,color:#000
     classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000

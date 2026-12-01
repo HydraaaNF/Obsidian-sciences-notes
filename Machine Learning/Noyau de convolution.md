@@ -24,12 +24,12 @@ Les deux positions emploient les mêmes trois poids, sur des fenêtres décalée
 
 ```mermaid
 flowchart LR
-    x1["x₁"] -->|"w₁"| y1["y₁"]
-    x2["x₂"] -->|"w₂"| y1
-    x3["x₃"] -->|"w₃"| y1
-    x2 -->|"w₁"| y2["y₂"]
-    x3 -->|"w₂"| y2
-    x4["x₄"] -->|"w₃"| y2
+    x1["$$x_1$$"] -->|"$$w_1$$"| y1["$$y_1$$"]
+    x2["$$x_2$$"] -->|"$$w_2$$"| y1
+    x3["$$x_3$$"] -->|"$$w_3$$"| y1
+    x2 -->|"$$w_1$$"| y2["$$y_2$$"]
+    x3 -->|"$$w_2$$"| y2
+    x4["$$x_4$$"] -->|"$$w_3$$"| y2
 ```
 
 # Remarque

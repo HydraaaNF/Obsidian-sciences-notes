@@ -13,7 +13,7 @@ Deux manières de fournir $e$ au décodeur $d$ :
 - comme état initial : $h_0 = e$ ;
 - comme entrée supplémentaire à chaque pas : $(\hat{y}_t, h_t) = d(\hat{y}_{t-1}, e, h_{t-1})$.
 
-Le vecteur unique $e$ décrit l'encodeur récurrent. Dans le Transformer, l'encodeur renvoie un état par position : l'attention croisée du décodeur lit l'ensemble de ces états, et non un vecteur unique.
+Le vecteur unique $e$ décrit l'encodeur récurrent. Dans le Transformer, l'encodeur renvoie un état par position : l'[[Attention croisée]] du décodeur lit l'ensemble de ces états, et non un vecteur unique.
 
 L'ensemble s'entraîne de bout en bout sur des paires $(x, y)$ : une seule perte, et les deux réseaux apprennent.
 
@@ -21,8 +21,8 @@ Dans l'[[Architecture du Transformer]], l'encodeur et le décodeur sont chacun u
 
 | Bloc | Couches, dans l'ordre de traversée |
 |---|---|
-| Encodeur (× $N$) | Attention multi-têtes, Add & Norm, Feed Forward, Add & Norm |
-| Décodeur (× $N$) | Attention multi-têtes masquée, Add & Norm, Attention multi-têtes sur la sortie de l'encodeur, Add & Norm, Feed Forward, Add & Norm |
+| Encodeur (× $N$) | Attention multi-têtes, [[Normalisation de couche|Add & Norm]], Feed Forward, [[Normalisation de couche|Add & Norm]] |
+| Décodeur (× $N$) | Attention multi-têtes masquée, [[Normalisation de couche|Add & Norm]], Attention multi-têtes sur la sortie de l'encodeur, [[Normalisation de couche|Add & Norm]], Feed Forward, [[Normalisation de couche|Add & Norm]] |
 | Tête de sortie | couche linéaire, softmax sur le vocabulaire |
 
 Les tokens d'entrée passent par une [[Couche de plongement]] puis reçoivent un [[Encodage positionnel]] avant d'attaquer la pile d'encodeurs. Côté décodeur, la séquence cible est **décalée d'un cran vers la droite** : elle commence par le token de début $⟨s⟩$, suivi de la cible privée de son dernier token. Le décodeur apprend ainsi à produire chaque token à partir des précédents.

@@ -45,8 +45,8 @@ Le parcours complet s'écrit donc : $q_i$ interroge les couples $(k_1, v_1), \do
 
 # Remarque
 
-Dans l'[[Réseau récurrent]], la clé et la valeur ne font qu'un : $k_j = v_j = h_j$, et le décodeur fournit les requêtes $Q = d_i$ tandis que l'encodeur fournit $K = V = h_i$. En self-attention, la clé comparée et la valeur récupérée peuvent différer, car ce sont deux projections $W_K$ et $W_V$ du même token, et $q$, $k$, $v$ sont issus de la même séquence.
+Dans l'[[Réseau récurrent]], la clé et la valeur ne font qu'un : $k_j = v_j = h_j$. En self-attention, la clé comparée et la valeur récupérée peuvent différer, car ce sont deux projections $W_K$ et $W_V$ du même token, et $q$, $k$, $v$ sont issus de la même séquence.
 
-- L'[[Architecture du Transformer|attention croisée]] en est la généralisation : les requêtes viennent d'une séquence et les clés et valeurs d'une autre, alors qu'ici les trois sortent de la même séquence.
+- L'[[Attention croisée]] en est la généralisation : les requêtes viennent d'une séquence et les clés et valeurs d'une autre, alors qu'ici les trois sortent de la même séquence.
 - Le [[Cache de clés et de valeurs]] réutilise les projections de clés et de valeurs calculées ici : dans un décodeur masqué, celles d'un token passé ne changent plus.
 - L'[[Interprétabilité de l'attention]] met en garde contre la lecture directe des poids produits ici : une ligne d'attention n'isole pas un antécédent unique.

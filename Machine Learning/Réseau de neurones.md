@@ -18,14 +18,14 @@ De façon générale, un réseau de neurones est un [[Graphe de calcul|graphe de
 
 ```mermaid
 flowchart LR
-    x["x"] --> f1["f₁"]
-    phi["φ"] --> f1
-    x --> f2["f₂"]
-    f1 --> f3["f₃"]
-    f1 --> f4["f₄"]
+    x["x"] --> f1["$$f_1$$"]
+    phi["$$\varphi$$"] --> f1
+    x --> f2["$$f_2$$"]
+    f1 --> f3["$$f_3$$"]
+    f1 --> f4["$$f_4$$"]
     f2 --> f4
-    lambda["λ"] --> f4
-    f3 --> f5["f₅"]
+    lambda["$$\lambda$$"] --> f4
+    f3 --> f5["$$f_5$$"]
     f4 --> f5
     f5 --> yhat["ŷ"]
 ```

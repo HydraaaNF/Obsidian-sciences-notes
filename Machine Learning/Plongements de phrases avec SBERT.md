@@ -20,8 +20,8 @@ L'encodeur est entraîné sur des **paires de phrases** : deux phrases de sens p
 flowchart TB
   p1["How tall is the Eiffel Tower?"] --> e1["BERT encoder"]
   p2["The Eiffel Tower is 330 m."] --> e2["BERT encoder"]
-  e1 --> o1["sorties o_i"]
-  e2 --> o2["sorties o_j"]
+  e1 --> o1["sorties $$o_i$$"]
+  e2 --> o2["sorties $$o_j$$"]
   o1 --> u["u = moyenne"]
   o2 --> v["v = moyenne"]
   u --> cos["cos(u, v) = 0,83"]

@@ -169,12 +169,14 @@
 - [[Self-attention]]
 - [[Attention à produit scalaire normalisé]]
 - [[Attention multi-têtes]]
+- [[Attention croisée]]
 - [[Interprétabilité de l'attention]]
 
 ### Architecture et performance du Transformer
 - [[Architecture du Transformer]]
 - [[Masque causal]]
 - [[Réseau feed-forward du Transformer]]
+- [[Normalisation de couche]]
 - [[Cache de clés et de valeurs]]
 - [[Variantes du Transformer]]
 - [[Transformer décodeur seul]]
@@ -186,7 +188,6 @@
 - [[BERT et le modèle de langage masqué]]
 - [[Plongements de phrases avec SBERT]]
 - [[Pipeline Hugging Face]]
-- [[Loi de Chinchilla]]
 
 ### Combiner et router des modèles
 - [[Combinaison de modèles]]

@@ -27,41 +27,41 @@ Sur les schémas de ces tâches, les entrées sont en rouge, les sorties en bleu
 ```mermaid
 flowchart LR
     subgraph cinq["many to many : synchronisée"]
-        e1["x₁"] --> e2["f₁"]
-        e2 --> e3["ŷ₁"]
-        e4["x₂"] --> e5["f₂"]
-        e5 --> e6["ŷ₂"]
-        e7["x₃"] --> e8["f₃"]
-        e8 --> e9["ŷ₃"]
+        e1["$$x_1$$"] --> e2["$$f_1$$"]
+        e2 --> e3["$$\hat{y}_1$$"]
+        e4["$$x_2$$"] --> e5["$$f_2$$"]
+        e5 --> e6["$$\hat{y}_2$$"]
+        e7["$$x_3$$"] --> e8["$$f_3$$"]
+        e8 --> e9["$$\hat{y}_3$$"]
         e2 --> e5
         e5 --> e8
     end
     subgraph quatre["many to many : séquence à séquence"]
-        d1["x₁"] --> d2["f₁"]
-        d3["x₂"] --> d4["f₂"]
-        d5["x₃"] --> d6["f₃"]
+        d1["$$x_1$$"] --> d2["$$f_1$$"]
+        d3["$$x_2$$"] --> d4["$$f_2$$"]
+        d5["$$x_3$$"] --> d6["$$f_3$$"]
         d2 --> d4
         d4 --> d6
-        d6 --> d7["g₁"]
-        d7 --> d8["ŷ₁"]
-        d7 --> d9["g₂"]
-        d9 --> d10["ŷ₂"]
+        d6 --> d7["$$g_1$$"]
+        d7 --> d8["$$\hat{y}_1$$"]
+        d7 --> d9["$$g_2$$"]
+        d9 --> d10["$$\hat{y}_2$$"]
     end
     subgraph trois["many to one"]
-        c1["x₁"] --> c2["f₁"]
-        c3["x₂"] --> c4["f₂"]
-        c5["x₃"] --> c6["f₃"]
+        c1["$$x_1$$"] --> c2["$$f_1$$"]
+        c3["$$x_2$$"] --> c4["$$f_2$$"]
+        c5["$$x_3$$"] --> c6["$$f_3$$"]
         c2 --> c4
         c4 --> c6
         c6 --> c7["ŷ"]
     end
     subgraph deux["one to many"]
-        b1["x"] --> b2["f₁"]
-        b2 --> b3["ŷ₁"]
-        b2 --> b4["f₂"]
-        b4 --> b5["ŷ₂"]
-        b4 --> b6["f₃"]
-        b6 --> b7["ŷ₃"]
+        b1["x"] --> b2["$$f_1$$"]
+        b2 --> b3["$$\hat{y}_1$$"]
+        b2 --> b4["$$f_2$$"]
+        b4 --> b5["$$\hat{y}_2$$"]
+        b4 --> b6["$$f_3$$"]
+        b6 --> b7["$$\hat{y}_3$$"]
     end
     subgraph un["one to one"]
         a1["x"] --> a2["f"] --> a3["ŷ"]

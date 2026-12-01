@@ -22,7 +22,7 @@ Le U-Net de débruitage $\epsilon_\theta$ est composé de :
 - blocs d'attention avec les matrices $Q$, $K$, $V$ ;
 - connexions inter-blocs (*skip connections*) ;
 - concaténation des sorties ;
-- conditionnement injecté par attention croisée.
+- conditionnement injecté par [[Attention croisée|attention croisée]].
 
 Le conditionnement accepte plusieurs natures d'entrée, toutes encodées par $\tau_\theta$ avant injection dans l'U-Net :
 
@@ -42,15 +42,15 @@ Le conditionnement accepte plusieurs natures d'entrée, toutes encodées par $\t
 5. Décoder l'état latent final : $\tilde{x} = \mathcal{D}(z)$.
 
 ```mermaid
-flowchart LR
-    X["image x"] --> E["encodeur E"]
-    E --> Z["latent z"]
-    Z --> DIF["diffusion : z vers z_T"]
-    DIF --> U["U-Net de débruitage, T-1 étapes"]
-    COND["conditionnement encodé par tau"] --> U
-    U --> ZF["latent final z"]
-    ZF --> DEC["décodeur D"]
-    DEC --> XR["reconstruction x tilde"]
+flowchart TB
+    X["image $$x$$"] --> E["encodeur $$\mathcal{E}$$"]
+    E --> Z["latent $$z$$"]
+    Z --> DIF["diffusion : $$z \to z_T$$"]
+    DIF --> U["U-Net de débruitage $$\epsilon_\theta$$, $$T-1$$ étapes"]
+    COND["conditionnement encodé par $$\tau_\theta$$"] --> U
+    U --> ZF["latent final $$z$$"]
+    ZF --> DEC["décodeur $$\mathcal{D}$$"]
+    DEC --> XR["reconstruction $$\tilde{x}$$"]
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef encodeur fill:#fff3cd,stroke:#997404,color:#000
     classDef latent fill:#d8f5d8,stroke:#1e7b34,color:#000

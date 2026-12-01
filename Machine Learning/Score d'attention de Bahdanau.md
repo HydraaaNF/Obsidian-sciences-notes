@@ -39,10 +39,6 @@ L'attention se lit comme un **moteur de recherche jouet** à trois rôles :
 
 Le mécanisme permet ainsi au décodeur de se focaliser sur les parties utiles de la séquence d'entrée au moment où il produit chaque sortie, et non sur un unique vecteur résumé.
 
-# Exemple
-
-Dans l'analogie du moteur de recherche, une requête $d_t$ est comparée à quatre documents $h_1, h_2, h_3, h_4$. La distribution d'attention obtenue n'est pas uniforme : $h_2$ reçoit le score le plus élevé, $h_3$ un score intermédiaire, $h_1$ et $h_4$ des scores faibles. Le vecteur de contexte est alors dominé par $h_2$, tout en conservant une contribution des autres états.
-
 # Remarque
 
 Deux lectures du score coexistent. La première, celle de l'analogie du moteur de recherche, présente $a_i$ comme une **similarité** : « à quel point $h_i$ correspond à $d_t$ ». La seconde, propre à l'attention de Bahdanau, précise que le score est **appris** par une petite couche dense, $e_i = \mathbf{w} \cdot \tanh(W d_t + U h_i)$, puis normalisé par un softmax.

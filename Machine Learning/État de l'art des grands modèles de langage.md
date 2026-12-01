@@ -2,7 +2,7 @@
 
 # Remarque
 
-La tendance des grands modèles de langage tient en trois mouvements : des modèles plus grands, entraînés sur plus de données, obtiennent de meilleures performances. Les modèles de pointe atteignent environ 1000 milliards de paramètres, les modèles extrêmes américains et chinois occupant le haut de cette échelle. Ce constat prolonge les [[Loi d'échelle|lois d'échelle]] et la [[Loi de Chinchilla]], qui quantifient le compromis entre taille du modèle, volume de données et performance, et il se lit à chaque étape du [[Cycle de vie d'un grand modèle de langage]].
+La tendance des grands modèles de langage tient en trois mouvements : des modèles plus grands, entraînés sur plus de données, obtiennent de meilleures performances. Les modèles de pointe atteignent environ 1000 milliards de paramètres, les modèles extrêmes américains et chinois occupant le haut de cette échelle. Ce constat prolonge les [[Loi d'échelle|lois d'échelle]], dont le cas de Chinchilla quantifie le compromis entre taille du modèle, volume de données et performance, et il se lit à chaque étape du [[Cycle de vie d'un grand modèle de langage]].
 
 Un graphique compare les scores MMLU (5-shot) des modèles à poids fermés et des modèles à poids ouverts, du printemps 2022 à l'été 2024 :
 

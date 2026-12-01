@@ -73,9 +73,9 @@ La notation $[\cdot]$ désigne l'échelon, c'est-à-dire une [[Fonctions d'activ
 
 ```mermaid
 graph LR
-    x1["x₁"] --> h1(("h₁"))
-    x2["x₂"] --> h1
-    x1 --> h2(("h₂"))
+    x1["$$x_1$$"] --> h1(("$$h_1$$"))
+    x2["$$x_2$$"] --> h1
+    x1 --> h2(("$$h_2$$"))
     x2 --> h2
     h1 --> y(("ŷ"))
     h2 --> y

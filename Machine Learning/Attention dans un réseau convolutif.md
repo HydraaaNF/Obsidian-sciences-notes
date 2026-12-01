@@ -29,7 +29,7 @@ flowchart TB
     img["image"] --> cnn["CNN"]
     cnn --> att["attention"]
     att --> spec["spectre"]
-    cnn --> mul["produit ⊙"]
+    cnn --> mul["produit $$\odot$$"]
     spec --> mul
     mul --> add["addition"]
     cnn --> add

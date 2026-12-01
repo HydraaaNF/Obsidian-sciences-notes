@@ -52,11 +52,11 @@ Un MLP à deux couches cachées et une couche de sortie enchaîne trois transfor
 
 ```mermaid
 graph LR
-    x["x (n₀)"] --> c1["A₁, b₁, f₁"]
-    c1 --> h1["h₁ (n₁)"]
-    h1 --> c2["A₂, b₂, f₂"]
-    c2 --> h2["h₂ (n₂)"]
-    h2 --> c3["A₃, b₃, f₃"]
+    x["$$x$$ ($$n_0$$)"] --> c1["$$A_1$$, $$b_1$$, $$f_1$$"]
+    c1 --> h1["$$h_1$$ ($$n_1$$)"]
+    h1 --> c2["$$A_2$$, $$b_2$$, $$f_2$$"]
+    c2 --> h2["$$h_2$$ ($$n_2$$)"]
+    h2 --> c3["$$A_3$$, $$b_3$$, $$f_3$$"]
     c3 --> yhat["ŷ (m)"]
 ```
 

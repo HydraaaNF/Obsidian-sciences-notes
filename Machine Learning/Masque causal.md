@@ -36,18 +36,6 @@ $$A = \operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}} + M\right)$$
 
 $$A = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0{,}4 & 0{,}6 & 0 & 0 \\ 0{,}1 & 0{,}3 & 0{,}6 & 0 \\ 0{,}2 & 0{,}1 & 0{,}3 & 0{,}4 \end{pmatrix}$$
 
-# Exemple
-
-La traduction de « Le petit chat » vers « The little cat » montre le rôle du masque. Le décodeur a déjà produit le préfixe « The little » et doit maintenant produire « cat ». Trois panneaux se lisent ainsi.
-
-| Panneau | Rôle | Contenu |
-| --- | --- | --- |
-| vert | entrée source, lue par l'encodeur | Le · petit · chat |
-| orange | préfixe déjà généré par le décodeur | The · little |
-| bleu | cible complète attendue | The · little · cat |
-
-Pour prédire « cat », le décodeur ne doit voir que les positions déjà produites, « The » et « little » ; la position de « cat » dans la cible reste masquée. Cinq flèches partent des cinq jetons du bas, l'entrée source et le préfixe, et convergent vers « cat », le seul jeton de la cible encore à produire. Le décodeur combine ainsi l'information de la source et celle du préfixe pour produire le token suivant.
-
 # Interprétation
 
 Le masque traduit l'ordre temporel de la génération : au moment de produire le token $i+1$, le modèle ne dispose que des tokens $1, \dots, i$. Sans masque, le produit $q_1 \cdot k_2$ donnerait au token $1$ directement la réponse qu'il doit produire, et l'entraînement n'apprendrait rien.
@@ -81,5 +69,5 @@ La ligne $i$ sert à prédire le token $i+1$, et les quatre prédictions sont ca
 # Remarque
 
 - L'ordre des étapes est parfois donné comme `MatMul` → `SoftMax` → `Mask` → `Scale` → `MatMul` ; la version retenue ici est `MatMul` → `Scale` → `Mask` → `SoftMax` → `MatMul`, cohérente avec un masque additif posé sur les scores avant normalisation.
-- Sur la matrice illustrée, seules les $-\infty$ de la première ligne étaient représentées, les lignes suivantes montrant des produits calculés pour des jetons futurs ; le masque est ici complété sur toutes les lignes, et toutes les positions $j > i$ y valent $-\infty$.
-- Les flèches de l'exemple partent aussi des jetons de la source : elles illustrent une [[Architecture du Transformer|attention croisée]], c'est-à-dire l'apport de l'entrée, et non le seul masque causal qui régit la self-attention du décodeur.
+- Le masque ne régit que la self-attention du décodeur : l'[[Attention croisée]] lit l'intégralité de la source, dont toutes les positions sont connues d'avance, et n'applique que le masque de remplissage.
+- Un masque doit être complet, c'est-à-dire valoir $-\infty$ pour **toutes** les positions $j > i$. Se contenter de la première ligne laisserait les tokens 2 et 3 lire leurs successeurs, et l'entraînement réapprendrait la réponse au lieu de la prédire.

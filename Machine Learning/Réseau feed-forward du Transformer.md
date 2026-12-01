@@ -2,7 +2,7 @@
 
 # Définition
 
-Dans chaque bloc du Transformer, un même petit réseau feed-forward, de type [[Perceptron multicouche]], est appliqué à chaque jeton pris séparément. Il enchaîne deux transformations linéaires séparées par une non-linéarité, choisie parmi les [[Fonctions d'activation]] :
+Dans chaque [[Architecture du Transformer|bloc du Transformer]], un même petit réseau feed-forward, de type [[Perceptron multicouche]], est appliqué à chaque jeton pris séparément. Il enchaîne deux transformations linéaires séparées par une non-linéarité, choisie parmi les [[Fonctions d'activation]] :
 
 $$\operatorname{FFN}(\mathbf{x}) = W_2 \operatorname{GELU}(W_1\mathbf{x}+\mathbf{b}_1)+\mathbf{b}_2$$
 
@@ -19,12 +19,6 @@ La couche projette chaque vecteur de jeton vers une dimension interne plus large
 soit le parcours $1024 \rightarrow 4096 \rightarrow 1024$, qui concentre environ deux tiers des paramètres du bloc.
 
 Les poids sont partagés entre toutes les positions : le même réseau traite chaque jeton, sans rien échanger entre les positions.
-
-La sous-couche est entourée d'une [[Connexions résiduelles|connexion résiduelle]] suivie d'une normalisation, notée `Add & Norm` :
-
-$$\mathbf{x} \leftarrow \operatorname{Norm}\big(\mathbf{x} + \operatorname{FFN}(\mathbf{x})\big)$$
-
-L'ensemble formé de l'attention puis du réseau feed-forward est empilé $N$ fois, voir [[Architecture du Transformer]].
 
 # Interprétation
 

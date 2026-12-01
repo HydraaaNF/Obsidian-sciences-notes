@@ -41,10 +41,9 @@ Le spectrogramme mel sert de variable de conditionnement locale à un modèle au
 
 # Exemple
 
-Sur un enregistrement de parole à $16$ kHz, la figure d'origine superpose deux vues :
+Sur un enregistrement de parole à $16$ kHz, la forme d'onde et le spectrogramme mel du même signal se superposent : $82\,999$ échantillons en haut, $411$ trames de $80$ bandes en bas, une trame tous les $200$ échantillons.
 
-- en haut, la forme d'onde : $16$ kHz, $82\,999$ échantillons ;
-- en bas, le spectrogramme mel correspondant : $411$ trames $\times$ $80$ bandes, une trame tous les $200$ échantillons, axe des bandes gradué de $0$ à $80$, axe des temps de $0$ à $5$ s.
+![[Forme d'onde et spectrogramme mel.png]]
 
 Le nombre de trames se retrouve par le calcul : avec une fenêtre de $50$ ms ($800$ échantillons à $16$ kHz) et un pas de $200$ échantillons, les $82\,999$ échantillons laissent place à $1 + \left\lfloor \frac{82\,999 - 800}{200} \right\rfloor = 411$ fenêtres.
 

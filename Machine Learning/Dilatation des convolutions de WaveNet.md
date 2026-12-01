@@ -16,13 +16,11 @@ La dilatation double d'une unité à la suivante :
 
 $$d_{L,U+1} = 2\,d_{L,U}$$
 
-Une couche de trois unités utilise les dilatations $1, 2, 4$, dont la somme vaut $7$ :
+Une couche de $U$ unités utilise les dilatations $1, 2, 4, \dots, 2^{U-1}$, dont la somme a une forme close :
 
-$$1 + 2 + 4 = 7$$
+$$\sum_{u=1}^{U} 2^{u-1} = 2^{U} - 1$$
 
-Une couche de cinq unités utilise les dilatations $1, 2, 4, 8, 16$, dont la somme vaut $31$ :
-
-$$1 + 2 + 4 + 8 + 16 = 31$$
+soit $7$ pour $U = 3$ et $31$ pour $U = 5$. C'est cette **somme**, et non la dilatation d'une unité, qui entre dans le calcul du champ récepteur : pour $U = 3$, la dernière unité est dilatée de $4$ et la somme vaut $7$.
 
 Le champ récepteur de la pile se calcule à partir de ces sommes, selon la formule détaillée dans [[Champ récepteur d'une pile de convolutions]] :
 
@@ -54,9 +52,9 @@ Les deux couches répètent la même progression, et c'est le nombre de couches 
 
 # Remarque
 
-L'écriture $2^{U} - 1$ donne la suite $1, 3, 7, \dots$ pour $U = 1, 2, 3$ ; elle ne double pas d'une unité à la suivante et contredit les champs récepteurs obtenus. Avec les dilatations $1, 3, 7$, la somme vaut $11$, d'où un champ de $(11 \times 2 + 1) \times 1 + 1 = 24$ au lieu de $16$ ; avec $1, 3, 7, 15, 31$, la somme vaut $57$, d'où un champ de $(57 \times 3 + 1) \times 1 + 1 = 173$ au lieu de $95$. La forme correcte est $d_{L,U} = 2^{U-1}$.
+Une couche de $U$ unités porte deux quantités voisines, qu'il ne faut pas confondre : la dilatation de sa dernière unité, $2^{U-1}$, et la somme de ses dilatations, $2^{U}-1$. Pour $U = 3$, elles valent $4$ et $7$ ; pour $U = 5$, $16$ et $31$.
 
-L'égalité $2^3 - 1 = 4$ est une erreur de calcul : $2^3 = 8$, donc $2^3 - 1 = 7$. Les valeurs $1, 2, 4$ sont celles de $2^{U-1}$ pour $U = 1, 2, 3$, et non celles de $2^{U} - 1$.
+Les prendre l'une pour l'autre fausse le champ récepteur. Avec $1, 3, 7$ comme dilatations au lieu de $1, 2, 4$, la somme vaudrait $11$ et le champ $24$ au lieu de $16$ ; avec $1, 3, 7, 15, 31$ au lieu de $1, 2, 4, 8, 16$, la somme vaudrait $57$ et le champ $173$ au lieu de $95$.
 
 Pour $U = 1$, la dilatation vaut $1$ : la première unité de chaque couche se réduit à une convolution non dilatée.
 

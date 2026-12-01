@@ -32,12 +32,12 @@ En pratique, on prend la moyenne (`mean`) plutôt que la somme (`sum`). La perte
 
 ```mermaid
 flowchart LR
-    x(["x"]) --> mul["×"]
+    x(["x"]) --> mul["$$\times$$"]
     a(["a"]) --> mul
     mul --> yhat["ŷ"]
     yhat --> l["ℓ"]
     y(["y"]) --> l
-    l --> li["ℓᵢ"]
+    l --> li["$$\ell_i$$"]
     li --> mean["mean"]
     mean --> L["L"]
 ```

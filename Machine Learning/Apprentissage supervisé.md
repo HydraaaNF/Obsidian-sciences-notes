@@ -24,7 +24,7 @@ flowchart LR
     end
 
     nuage -->|"Apprentissage"| f["f(x) = y"]
-    f --> y["y ∈ {cormoran, cygne, autre}"]
+    f --> y["$$y \in \{\text{cormoran}, \text{cygne}, \text{autre}\}$$"]
 ```
 
 La forme du nœud marque la classe : carré pour le cormoran, cercle pour le cygne, losange pour l'autre.

@@ -21,8 +21,8 @@ En pratique, le processus compte des centaines ou des milliers d'étapes, et non
 
 ```mermaid
 graph LR
-    X0["x₀ image nette"] -->|"ajout de bruit"| XT["x_T bruit pur"]
-    XT -->|"retrait de bruit"| X0B["x₀ image reconstruite"]
+    X0["$$x_0$$ image nette"] -->|"ajout de bruit"| XT["$$x_T$$ bruit pur"]
+    XT -->|"retrait de bruit"| X0B["$$x_0$$ image reconstruite"]
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef bruit fill:#e9ecef,stroke:#495057,color:#000
     classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000

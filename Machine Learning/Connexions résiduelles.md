@@ -21,7 +21,7 @@ Dans un Transformer, la connexion résiduelle est une connexion de contournement
 
 - Les architectures à connexions résiduelles empilent couramment plus de cent cinquante couches (cent cinquante-deux pour ResNet).
 - La [[Mémoire à long et court terme|mémoire à long et court terme]] repose sur le même principe : son état est mis à jour par une addition, et non réécrit à travers une tangente hyperbolique.
-- Dans le décodeur, chaque sous-couche est suivie d'un *Add & Norm*, qui additionne l'entrée de la sous-couche puis normalise le résultat ; pour la couche feed-forward, cela s'écrit
+- Dans le décodeur, chaque sous-couche est suivie d'un *Add & Norm*, qui additionne l'entrée de la sous-couche puis normalise le résultat par la [[Normalisation de couche]] ; pour la couche feed-forward, cela s'écrit
 
   $$\mathbf{x} \leftarrow \operatorname{Norm}\big(\mathbf{x} + \operatorname{FFN}(\mathbf{x})\big)$$
 

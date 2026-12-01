@@ -18,8 +18,8 @@ De bas en haut :
 - `Outputs (shifted right)`, voir [[Teacher forcing]] et [[Génération d'une séquence]]
 - `Output Embedding` : chaque jeton devient un vecteur, voir [[Couche de plongement]], auquel s'ajoute le `Positional Encoding`, voir [[Encodage positionnel]]
 - `Masked Multi-Head Attention` : l'attention de la séquence sur elle-même, masquée pour interdire l'accès aux positions futures, voir [[Masque causal]]
-- `Add & Norm` : connexion résiduelle puis normalisation
-- `Feed Forward`, puis `Add & Norm`
+- [[Normalisation de couche|Add & Norm]] : connexion résiduelle puis normalisation
+- `Feed Forward`, puis [[Normalisation de couche|Add & Norm]]
 - `Linear`, puis `Softmax`, puis `Output Probabilities` : une distribution de probabilité sur le vocabulaire
 
 La pile est constituée de blocs identiques empilés, chacun contenant les deux sous-couches d'attention et feed-forward. Comparée au décodeur d'un [[Architecture du Transformer|encodeur-décodeur]], elle a perdu la sous-couche d'attention croisée, faute d'encodeur en amont, et ne reçoit plus en entrée que la séquence cible décalée.
@@ -27,17 +27,18 @@ La pile est constituée de blocs identiques empilés, chacun contenant les deux 
 ## Circulation des tenseurs
 
 ```mermaid
-flowchart TB
+flowchart BT
     O["Outputs shifted right"] --> OE["Output Embedding"]
-    PE["Positional Encoding"] --> S["Somme"]
+    PE["Positional Encoding"] --> S(("$$\oplus$$"))
     OE --> S
-    S --> MMA["Masked Multi-Head Attention"]
-    MMA --> R1["Add & Norm"]
-    R1 --> FF["Feed Forward"]
-    FF --> R2["Add & Norm"]
-    R2 --> L["Linear"]
-    L --> SM["Softmax"]
-    SM --> OP["Output Probabilities"]
+    subgraph N1["bloc répété N fois"]
+        direction BT
+        MMA["Masked Multi-Head Attention"] --> R1["Add & Norm"] --> FF["Feed Forward"] --> R2["Add & Norm"]
+    end
+    S --> MMA
+    S --> R1
+    R1 --> R2
+    R2 --> L["Linear"] --> SM["Softmax"] --> OP["Output Probabilities"]
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef bloc fill:#fff3cd,stroke:#997404,color:#000
     classDef norme fill:#e9ecef,stroke:#495057,color:#000
@@ -48,9 +49,9 @@ flowchart TB
     class L,SM,OP sortie
 ```
 
-Sur le schéma, l'entrée et l'encodage positionnel sont en rouge, l'embedding, l'attention masquée et le feed-forward en ambre, la somme et les `Add & Norm` en gris, la tête de sortie en bleu.
+Sur le schéma, l'entrée et l'encodage positionnel sont en rouge, l'embedding, l'attention masquée et le feed-forward en ambre, la somme et les [[Normalisation de couche|Add & Norm]] en gris, la tête de sortie en bleu. Le cadre gris enclot le bloc répété $N$ fois.
 
-Chaque sous-couche est contournée par une connexion résiduelle avant son `Add & Norm`. Le bloc compris entre les deux `Add & Norm` se répète à l'identique dans toute la profondeur du modèle.
+Chaque `Add & Norm` reçoit deux flèches : la sortie de sa sous-couche, et une flèche qui contourne cette sous-couche depuis son entrée. C'est la [[Connexions résiduelles|connexion résiduelle]], qui ajoute l'entrée intacte à la transformation.
 
 # Interprétation
 

@@ -51,7 +51,7 @@ $$\mathbb{P}(w) = p_{\text{gen}}\,\mathbb{P}_{\text{vocab}}(w) + (1 - p_{\text{g
 flowchart TB
   x["x"] --> G["Générer"]
   x --> C["Copier"]
-  x --> P["p_gen"]
+  x --> P["$$p_{\text{gen}}$$"]
   G --> K["Combinaison"]
   C --> K
   P --> K

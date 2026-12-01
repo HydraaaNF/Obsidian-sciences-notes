@@ -34,13 +34,13 @@ Le schéma de la cellule sépare la mise à jour $u$ du formatage de sortie $o$ 
 
 ```mermaid
 flowchart LR
-    c["xₜ ; hₜ₋₁<br/>concaténés<br/>n + H entrées"] --> d1["u · dense<br/>n+H → H"]
+    c["$$x_t ; h_{t-1}$$<br/>concaténés<br/>$$n + H$$ entrées"] --> d1["u · dense<br/>$$n+H \to H$$"]
     d1 --> th["u · tanh"]
-    th --> h["hₜ<br/>H unités"]
-    h --> d2["o · dense<br/>H → m"]
+    th --> h["$$h_t$$<br/>$$H$$ unités"]
+    h --> d2["o · dense<br/>$$H \to m$$"]
     d2 --> act["o · activation<br/>sigmoïde, softmax<br/>ou rien"]
-    act --> y["ŷₜ<br/>m sorties"]
-    h -.->|"devient hₜ₋₁ au pas suivant"| c
+    act --> y["$$\hat{y}_t$$<br/>$$m$$ sorties"]
+    h -.->|"devient $$h_{t-1}$$ au pas suivant"| c
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef memoire fill:#d8f5d8,stroke:#1e7b34,color:#000
     classDef sortie fill:#dbe5ff,stroke:#2b4c9b,color:#000

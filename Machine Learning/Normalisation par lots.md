@@ -25,6 +25,7 @@ La couche recalcule donc ses statistiques sur chaque [[Lots, époques et chargem
 # Remarque
 
 - La couche se comporte différemment à l'entraînement et au test : c'est la raison d'être de `model.train()` et `model.eval()` dans une [[Boucle d'entraînement et validation|boucle d'entraînement]].
+- La [[Normalisation de couche]] porte sur un axe différent : elle normalise les composantes d'un seul token, ce qui la rend indépendante de la taille du lot et identique à l'entraînement comme en inférence, d'où son emploi dans les [[Architecture du Transformer|blocs du Transformer]].
 - Le [[Dropout]] est une régularisation complémentaire, qui partage la même bascule entre entraînement et évaluation.
 
 # Exemple

@@ -7,15 +7,15 @@ Un [[Encodeur-décodeur pour les séquences|encodeur-décodeur]] séquentiel tra
 Le procédé lève le goulot d'étranglement de l'[[Encodage d'une séquence|encodage d'une séquence]], où toute l'entrée est comprimée en un seul vecteur fixe : ici le résumé de l'entrée est recalculé à chaque pas, en fonction de ce que le décodeur cherche à produire.
 
 ```mermaid
-flowchart LR
-    x["entrée x₁ … x_N"] --> enc["encodeur récurrent"]
-    enc --> h["états h₁ … h_N"]
-    d["état du décodeur d_t"] --> f["fonction apprise f"]
+flowchart TB
+    x["entrée $$x_1 \dots x_N$$"] --> enc["encodeur récurrent"]
+    enc --> h["états $$h_1 \dots h_N$$"]
+    d["état du décodeur $$d_t$$"] --> f["fonction apprise f"]
     h --> f
-    f --> a["poids d'attention a_t"]
-    a --> pond["pondération des h_i"]
+    f --> a["poids d'attention $$a_t$$"]
+    a --> pond["pondération des $$h_i$$"]
     h --> pond
-    pond --> c["vecteur de contexte c_t"]
+    pond --> c["vecteur de contexte $$c_t$$"]
     c --> dec["décodeur"]
     d --> dec
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
@@ -68,7 +68,7 @@ La traduction de « How was your day » en « Comment s'est passée ta journée 
 |---|---|---|---|---|
 | État caché | $h_1$ | $h_2$ | $h_3$ | $h_4$ |
 
-Chaque pas du décodeur dispose ainsi d'un vecteur de quatre poids, un par état de l'encodeur. La carte d'attention se lit sur une échelle d'intensité, de l'important (sombre) au sans importance (clair) : pour chaque mot produit, une ligne donne le poids affecté à chacun des quatre mots de l'entrée. Un mot produit s'appuie fortement sur un mot d'entrée précis, et faiblement sur les autres, ce qui montre que le contexte $c_t$ n'est pas le même d'un pas à l'autre.
+Chaque pas du décodeur dispose ainsi d'un vecteur de quatre poids, un par état de l'encodeur. Pour chaque mot produit, une ligne donne le poids affecté à chacun des quatre mots de l'entrée. Un mot produit s'appuie fortement sur un mot d'entrée précis, et faiblement sur les autres, ce qui montre que le contexte $c_t$ n'est pas le même d'un pas à l'autre.
 
 # Interprétation
 

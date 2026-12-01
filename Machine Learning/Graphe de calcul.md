@@ -35,7 +35,7 @@ Sur $f(x) = ax + b$, le découpage du même type donne une chaîne d'opérations
 
 ```mermaid
 flowchart LR
-    a --> mul(("×"))
+    a --> mul(("$$\times$$"))
     x --> mul
     mul --> z["z"]
     b --> add(("+"))
@@ -44,7 +44,7 @@ flowchart LR
     yhat --> sub(("-"))
     y --> sub
     sub --> e["e"]
-    e --> sq(("·²"))
+    e --> sq(("$$\cdot^2$$"))
     sq --> l["ℓ"]
 ```
 

@@ -10,6 +10,10 @@ En réalité, ce n'est pas vraiment le cas. Les cartes d'attention ne rendent pa
 
 Une visualisation d'attention affiche, pour une couche et une tête données, les poids qui relient chaque token de la phrase aux autres tokens de la même phrase. Sur la phrase « The animal didn't cross the street because it was too tired », découpée en tokens `The_`, `animal_`, `didn_`, `'_`, `t_`, `cross_`, `the_`, `street_`, `because_`, `it_`, `was_`, `too_`, `tire`, `d_`, la ligne du token `it_` relie ce token à toutes les positions de la phrase, y compris celles qui le suivent (`was_`, `too_`, `tire`, `d_`), et non à un token privilégié unique.
 
+![[Carte d'attention de la sortie it.png]]
+
+Carte d'attention de la couche 5, attention entrée vers entrée : un lien part de chaque token vers la sortie `it_`, et son épaisseur comme sa teinte dépendent de la tête et du poids.
+
 Les traits n'ont pas tous la même épaisseur, et les plus épais ne partent pas des tokens les plus proches de `it_` : ils viennent de `The_`, `animal_`, `didn_`, `'_` et `t_`, c'est-à-dire du début de la phrase. À l'inverse, `because_`, `street_`, `the_` et `cross_`, qui précèdent `it_` de peu, comptent parmi les traits les plus fins, `because_` étant le seul token immédiatement antérieur.
 
 | Observation sur la ligne `it_` | Lecture |

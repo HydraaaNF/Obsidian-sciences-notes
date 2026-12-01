@@ -23,9 +23,9 @@ Trois éléments composent le modèle.
 ```mermaid
 flowchart TB
   X["x"] --> E["Encodeur probabiliste"]
-  E --> MU["μ"]
-  E --> SIG["σ"]
-  EPS["ε ~ N(0, I)"] --> Z["z échantillonné"]
+  E --> MU["$$\mu$$"]
+  E --> SIG["$$\sigma$$"]
+  EPS["$$\varepsilon \sim \mathcal{N}(0, I)$$"] --> Z["z échantillonné"]
   MU --> Z
   SIG --> Z
   Z --> D["Décodeur probabiliste"]

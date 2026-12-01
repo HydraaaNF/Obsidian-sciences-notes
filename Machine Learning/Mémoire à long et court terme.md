@@ -21,16 +21,16 @@ Le schéma de la cellule enchaîne le calcul des portes, l'écriture dans la mé
 
 ```mermaid
 flowchart LR
-    cp["cₜ₋₁"] --> ct["cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ"]
-    inp["[xₜ ; hₜ₋₁]"] --> gf["σ : porte d'oubli fₜ"]
-    inp --> gi["σ : porte d'entrée iₜ"]
-    inp --> gc["tanh : contenu c̃ₜ"]
-    inp --> go["σ : porte de sortie oₜ"]
+    cp["$$c_{t-1}$$"] --> ct["$$c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t$$"]
+    inp["$$[x_t ; h_{t-1}]$$"] --> gf["$$\sigma$$ : porte d'oubli $$f_t$$"]
+    inp --> gi["$$\sigma$$ : porte d'entrée $$i_t$$"]
+    inp --> gc["tanh : contenu $$\tilde{c}_t$$"]
+    inp --> go["$$\sigma$$ : porte de sortie $$o_t$$"]
     gf --> ct
     gi --> ct
     gc --> ct
-    ct --> th["tanh(cₜ)"]
-    th --> h["hₜ = oₜ ⊙ tanh(cₜ)"]
+    ct --> th["$$\tanh(c_t)$$"]
+    th --> h["$$h_t = o_t \odot \tanh(c_t)$$"]
     go --> h
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef memoire fill:#d8f5d8,stroke:#1e7b34,color:#000

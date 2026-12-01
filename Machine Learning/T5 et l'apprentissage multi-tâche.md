@@ -20,7 +20,7 @@ Le même modèle traite les trois conversions suivantes en parallèle.
 | `Lily couldn't <M>. The waitress had brought the largest <M> of chocolate cake <M> seen.` | `believe her eyes <M> piece <M> she had ever` |
 | `Our <M> hand-picked and sun-dried <M> orchard in Georgia.` | `peaches are <M> at our` |
 
-Les trois entrées convergent vers le module central T5, qui produit les sorties correspondantes.
+Les trois conversions sont traitées par le même modèle, exemple par exemple, avec les mêmes poids.
 
 La réponse cible complète de la première conversion est `President Franklin D. Roosevelt was born in January 1882.`
 
@@ -32,10 +32,8 @@ Le modèle pré-entraîné est ensuite adapté de façon supervisée à une tâc
 - modèle : T5
 - sortie : `1882`
 
-La frontière en pointillés sépare la phase de pré-entraînement multi-tâches de la phase d'adaptation supervisée.
-
 # Remarque
 
 Le pré-entraînement couvre plusieurs tâches à la fois, alors que l'adaptation supervisée ne porte que sur la tâche cible : les mêmes paramètres sont réutilisés d'une phase à l'autre.
 
-- T5 est une instance encodeur-décodeur qui emploie les trois attentions, dont l'[[Architecture du Transformer|attention croisée]] entre encodeur et décodeur.
+- T5 est une instance encodeur-décodeur qui emploie les trois attentions, dont l'[[Attention croisée]] entre encodeur et décodeur.

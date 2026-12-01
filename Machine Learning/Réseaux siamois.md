@@ -19,13 +19,13 @@ $$\hat{y} = \sigma(b - a\delta) = \Pr(\text{même})$$
 
 ```mermaid
 flowchart LR
-  xA["x_A"] --> encA["encodeur"]
-  xB["x_B"] --> encB["encodeur"]
-  encA --> eA["e_A"]
-  encB --> eB["e_B"]
-  eA --> delta["δ = ‖e_A − e_B‖"]
+  xA["$$x_A$$"] --> encA["encodeur"]
+  xB["$$x_B$$"] --> encB["encodeur"]
+  encA --> eA["$$e_A$$"]
+  encB --> eB["$$e_B$$"]
+  eA --> delta["$$\delta = \|e_A - e_B\|$$"]
   eB --> delta
-  delta --> sig["σ(b − aδ)"]
+  delta --> sig["$$\sigma(b - a\delta)$$"]
   sig --> y["ŷ = Pr(même)"]
 ```
 

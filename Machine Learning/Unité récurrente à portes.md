@@ -32,18 +32,18 @@ Le schéma de la cellule fait passer l'état par le candidat, filtré par les de
 
 ```mermaid
 flowchart LR
-    x["xₜ"] --> gz["σ : porte de mise à jour<br/>zₜ"]
-    hp["hₜ₋₁"] --> gz
-    x --> gr["σ : porte de<br/>réinitialisation rₜ"]
+    x["$$x_t$$"] --> gz["$$\sigma$$ : porte de mise à jour<br/>$$z_t$$"]
+    hp["$$h_{t-1}$$"] --> gz
+    x --> gr["$$\sigma$$ : porte de<br/>réinitialisation $$r_t$$"]
     hp --> gr
-    gr --> rmul["rₜ ⊙ hₜ₋₁"]
+    gr --> rmul["$$r_t \odot h_{t-1}$$"]
     hp --> rmul
-    x --> cand["tanh : candidat h̃ₜ"]
+    x --> cand["tanh : candidat $$\tilde{h}_t$$"]
     rmul --> cand
-    cand --> mix["hₜ = zₜ ⊙ hₜ₋₁<br/>+ (1 − zₜ) ⊙ h̃ₜ"]
+    cand --> mix["$$h_t = z_t \odot h_{t-1}$$<br/>$$+ (1 - z_t) \odot \tilde{h}_t$$"]
     gz --> mix
     hp --> mix
-    mix --> h["hₜ"]
+    mix --> h["$$h_t$$"]
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef memoire fill:#d8f5d8,stroke:#1e7b34,color:#000
     classDef porte fill:#fff3cd,stroke:#997404,color:#000

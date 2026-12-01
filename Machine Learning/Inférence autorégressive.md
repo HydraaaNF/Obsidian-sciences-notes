@@ -49,8 +49,8 @@ Les cases grises, positions $1$ à $4$, forment le bruit initial. Les cases oran
 ```mermaid
 flowchart TB
     W["fenêtre : x(t−R) … x(t−1)"] --> N["réseau"]
-    N --> P["loi conditionnelle p(xₜ | fenêtre)"]
-    P --> T["tirage de xₜ"]
+    N --> P["loi conditionnelle $$p(x_t \mid \text{fenêtre})$$"]
+    P --> T["tirage de $$x_t$$"]
     T --> A["ajout à la séquence"]
     A -->|"la fenêtre avance d'un échantillon"| W
     classDef fenetre fill:#d8f5d8,stroke:#1e7b34,color:#000

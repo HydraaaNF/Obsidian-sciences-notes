@@ -18,16 +18,16 @@ C'est la même fonction $f$, avec les mêmes poids, qui sert à chaque pas : les
 L'état caché $h_t$ représente le préfixe $x_1, \dots, x_t$ : c'est un [[Plongement]].
 
 ```mermaid
-flowchart LR
-    h0["h₀"] --> f1["f"] --> h1["h₁"]
-    h1 --> f2["f"] --> h2["h₂"]
-    h2 --> f3["f"] --> h3["h₃"]
-    x1["x₁"] --> f1
-    x2["x₂"] --> f2
-    x3["x₃"] --> f3
-    f1 --> y1["ŷ₁"]
-    f2 --> y2["ŷ₂"]
-    f3 --> y3["ŷ₃"]
+flowchart TB
+    h0["$$h_0$$"] --> f1["f"] --> h1["$$h_1$$"]
+    h1 --> f2["f"] --> h2["$$h_2$$"]
+    h2 --> f3["f"] --> h3["$$h_3$$"]
+    x1["$$x_1$$"] --> f1
+    x2["$$x_2$$"] --> f2
+    x3["$$x_3$$"] --> f3
+    f1 --> y1["$$\hat{y}_1$$"]
+    f2 --> y2["$$\hat{y}_2$$"]
+    f3 --> y3["$$\hat{y}_3$$"]
 ```
 
 # Interprétation

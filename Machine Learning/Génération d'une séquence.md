@@ -41,7 +41,7 @@ Génération de la suite de mots « the little cat » : le décodeur part de $\l
 
 ```mermaid
 flowchart LR
-    H0["h₀"] --> D1["d"]
+    H0["$$h_0$$"] --> D1["d"]
     S["⟨s⟩"] --> D1
     D1 --> Y1["the"]
     D1 --> D2["d"]

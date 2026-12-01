@@ -14,8 +14,8 @@ où $f$ est une [[Fonctions d'activation|fonction d'activation]] non linéaire.
 
 ```mermaid
 graph LR
-    x1["x₁"] -->|a| somme(("Σ"))
-    x2["x₂"] -->|b| somme
+    x1["$$x_1$$"] -->|a| somme(("$$\sum$$"))
+    x2["$$x_2$$"] -->|b| somme
     biais["1"] -->|c| somme
     somme -->|z| act(("f"))
     act --> yhat["ŷ"]

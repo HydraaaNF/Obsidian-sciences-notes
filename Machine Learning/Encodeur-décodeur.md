@@ -47,7 +47,7 @@ graph LR
     Dx --> xhat["x̂"]
     xhat --> lB["ℓB = MSE(x̂, x)"]
     lA --> plus(("+"))
-    lB -->|"× λ"| plus
+    lB -->|"$$\times \lambda$$"| plus
     plus --> L["L"]
 ```
 

@@ -25,24 +25,24 @@ $$e = e_{i-1} + e_{i+1}$$
 
 ```mermaid
 flowchart LR
-    A["wᵢ₋₁"] --> E1["E"]
-    B["wᵢ₊₁"] --> E2["E, même matrice"]
-    E1 --> S["somme ⊕"]
+    A["$$w_{i-1}$$"] --> E1["E"]
+    B["$$w_{i+1}$$"] --> E2["E, même matrice"]
+    E1 --> S["somme $$\oplus$$"]
     E2 --> S
     S --> W1["W, softmax"]
-    W1 --> P["wᵢ prédit"]
+    W1 --> P["$$w_i$$ prédit"]
 ```
 
 Dans skip-gram, le plongement du mot central alimente une sortie par position de voisin :
 
 ```mermaid
 flowchart LR
-    I["wᵢ"] --> EE["E"]
-    EE --> V["eᵢ"]
+    I["$$w_i$$"] --> EE["E"]
+    EE --> V["$$e_i$$"]
     V --> O1["W, softmax"]
     V --> O2["W, softmax"]
-    O1 --> N1["wᵢ₋₁ prédit"]
-    O2 --> N2["wᵢ₊₁ prédit"]
+    O1 --> N1["$$w_{i-1}$$ prédit"]
+    O2 --> N2["$$w_{i+1}$$ prédit"]
 ```
 
 La fenêtre de contexte vaut ici un mot de chaque côté ; en pratique, elle couvre quelques mots.

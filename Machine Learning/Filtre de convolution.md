@@ -25,9 +25,9 @@ paramètres appris. Chaque filtre contient $27$ poids, un par couple (canal, pos
 flowchart LR
     subgraph I["entrée : 3 canaux"]
         direction TB
-        i1["canal 1 : fenêtre 3 × 3"]
-        i2["canal 2 : fenêtre 3 × 3"]
-        i3["canal 3 : fenêtre 3 × 3"]
+        i1["canal 1 : fenêtre $$3 \times 3$$"]
+        i2["canal 2 : fenêtre $$3 \times 3$$"]
+        i3["canal 3 : fenêtre $$3 \times 3$$"]
     end
     i1 --> k1["noyau 1 : 9 poids"]
     i2 --> k2["noyau 2 : 9 poids"]

@@ -17,10 +17,10 @@ Entrée de $32 \times 32$ pixels à $3$ canaux, filtre de $3 \times 3$ avec un p
 
 ```mermaid
 flowchart LR
-    a["image : 3 × 32 × 32"] --> b["conv 3 × 3 + ReLU : 16 cartes de 32 × 32"]
-    b --> c["max pool : 16 cartes de 16 × 16"]
-    c --> d["conv 3 × 3 + ReLU : 32 cartes de 16 × 16"]
-    d --> e["max pool : 32 cartes de 8 × 8"]
+    a["image : $$3 \times 32 \times 32$$"] --> b["conv $$3 \times 3$$ + ReLU : 16 cartes de $$32 \times 32$$"]
+    b --> c["max pool : 16 cartes de $$16 \times 16$$"]
+    c --> d["conv $$3 \times 3$$ + ReLU : 32 cartes de $$16 \times 16$$"]
+    d --> e["max pool : 32 cartes de $$8 \times 8$$"]
     e --> f["flatten + dense : 2048 valeurs, 10 classes"]
 ```
 

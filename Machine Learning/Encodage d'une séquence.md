@@ -16,15 +16,15 @@ $$e = (h_T, c_T)$$
 
 ```mermaid
 flowchart LR
-    x1["x₁"] --> E1["E"]
-    x2["x₂"] --> E2["E"]
+    x1["$$x_1$$"] --> E1["E"]
+    x2["$$x_2$$"] --> E2["E"]
     xT["x<sub>T</sub>"] --> ET["E"]
-    E1 -- "h₁" --> E2
-    E2 -- "h₂" --> dots["..."]
-    dots -- "hₜ₋₁" --> ET
+    E1 -- "$$h_1$$" --> E2
+    E2 -- "$$h_2$$" --> dots["..."]
+    dots -- "$$h_{t-1}$$" --> ET
     ET -- "h<sub>T</sub>" --> e["e"]
-    E1 -.-> y1["ŷ₁"]
-    E2 -.-> y2["ŷ₂"]
+    E1 -.-> y1["$$\hat{y}_1$$"]
+    E2 -.-> y2["$$\hat{y}_2$$"]
     ET -.-> yT["ŷ<sub>T</sub>"]
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef memoire fill:#d8f5d8,stroke:#1e7b34,color:#000

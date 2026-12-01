@@ -18,9 +18,9 @@ Sous PyTorch, `nn.RNN(n, H, bidirectional=True)` produit des sorties de taille $
 
 ```mermaid
 flowchart LR
-    x["séquence<br/>x₁ … x<sub>T</sub>"] --> fwd["RNN direct<br/>h→₁ … h→<sub>T</sub>"]
-    x --> bwd["RNN inverse<br/>h←<sub>T</sub> … h←₁"]
-    fwd --> e["e<sub>t</sub> = [h→<sub>t</sub> ; h←<sub>t</sub>]<br/>2H par position"]
+    x["séquence<br/>$$x_1 \dots x_T$$"] --> fwd["RNN direct<br/>$$\vec{h}_1 \dots \vec{h}_T$$"]
+    x --> bwd["RNN inverse<br/>$$\overleftarrow{h}_T \dots \overleftarrow{h}_1$$"]
+    fwd --> e["$$e_t = [\vec{h}_t ; \overleftarrow{h}_t]$$<br/>$$2H$$ par position"]
     bwd --> e
     classDef entree fill:#f8d7da,stroke:#b02a37,color:#000
     classDef cellule fill:#fff3cd,stroke:#997404,color:#000

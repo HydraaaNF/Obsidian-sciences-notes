@@ -55,21 +55,6 @@ Les têtes sont indépendantes et calculées en parallèle : chacune possède se
 
 La couche se résume donc à la chaîne Linear, Scaled Dot-Product Attention répétée $h$ fois, Concat, puis Linear de sortie.
 
-# Exemple
-
-La visualisation d'une couche d'attention sur la phrase « The animal didn't cross the street because it was too tired » sépare nettement les deux régimes.
-
-Avec une seule tête, une unique carte d'attention est affichée, et la pondération de la sortie `it_` se concentre sur `animal_` : un seul motif dominant est représenté.
-
-Avec plusieurs têtes, les représentations d'entrée sont découpées en bandes de couleurs distinctes, une par tête, et chaque tête possède sa propre carte d'attention. La sortie `it_` agrège alors plusieurs relations simultanées, vers `animal_`, vers `street_`, vers `tired_`.
-
-| Élément | Tête unique | Multi-têtes |
-|---|---|---|
-| Cartes d'attention | une seule | une par tête |
-| Entrée visualisée | une bande de couleur par token | plusieurs bandes empilées par token |
-| Relations capturées | un seul motif dominant | plusieurs motifs en parallèle |
-| Sortie `it_` | lien marqué vers `animal_` | liens vers plusieurs tokens |
-
 # Remarque
 
 Les visualisations d'attention montrent bien des motifs distincts par tête, mais elles ne suffisent pas à rendre le modèle réellement interprétable : la lecture des cartes est plus fragile qu'elle n'en a l'air, comme le détaille [[Interprétabilité de l'attention|l'interprétabilité de l'attention]].
