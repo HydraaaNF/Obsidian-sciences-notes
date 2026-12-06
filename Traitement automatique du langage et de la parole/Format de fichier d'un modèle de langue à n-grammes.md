@@ -1,7 +1,7 @@
 #talp-1
 # Définition
 
-Un [[Modèle de langue à n-grammes|modèle de langue à $n$-grammes]] se conserve dans un fichier texte au format SRILM, où chaque ligne décrit un $n$-gramme par trois champs :
+Un [[Modèle de langue à n-grammes|modèle de langue]] à $n$-grammes se conserve dans un fichier texte au format SRILM, où chaque ligne décrit un $n$-gramme par trois champs :
 
 - la probabilité du $n$-gramme, écrite en logarithme décimal ;
 - le $n$-gramme lui-même, ses mots séparés par des espaces ;

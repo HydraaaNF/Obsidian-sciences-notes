@@ -16,7 +16,7 @@ Soit $T$ un [[Estimateur|estimateur]] de $\theta$. Afin de définir la précisio
 
 # Remarque
 
-Soit $(X_n)$ une suite de variables aléatoires [[Convergence en moyenne d'ordre p|convergeant en moyenne d'ordre $p$]] vers une variable aléatoire $Y$, c'est-à-dire
+Soit $(X_n)$ une suite de variables aléatoires [[Convergence en moyenne d'ordre p|convergeant en moyenne d'ordre]] $p$ vers une variable aléatoire $Y$, c'est-à-dire
 
 $$\lim_{n \to \infty} \mathbb{E}[|X_n - Y|^p]^{1/p} = 0.$$
 

@@ -18,7 +18,7 @@ La [[Moyenne empirique|moyenne empirique]] $\overline{X}$, la [[Variance empiriq
 
 Mais d'autres estimateurs peuvent être utilisés pour une même quantité, par exemple pour la moyenne :
 
-- la [[Moyenne tronquée|moyenne $\alpha$-tronquée]], où les $\alpha n$ valeurs les plus grandes et les plus petites sont écartées ;
+- la [[Moyenne tronquée|moyenne]] $\alpha$-tronquée, où les $\alpha n$ valeurs les plus grandes et les plus petites sont écartées ;
 - la [[Médiane empirique|valeur médiane]] ($\alpha = 50\%$) ;
 - la moyenne des valeurs extrêmes, $(\max(X_i) + \min(X_i))/2$ ;
 - un échantillon choisi aléatoirement ;

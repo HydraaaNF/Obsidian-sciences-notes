@@ -57,7 +57,7 @@ Comment combiner des ensembles flous, au moyen de t-normes et t-conormes ou par 
 - [[Opérateur OWA]]
 
 ## 5. Implications floues
-Les généralisations de l'implication aux degrés de vérité, par familles S et R, avec les cas usuels.
+Les généralisations de l'implication aux degrés de vérité, par familles S et R, avec les cas usuels, et l'implication nette de Rescher-Gaines.
 - [[Implication floue]]
 - [[Implication de type S]]
 - [[Implication de Kleene-Dienes]]
@@ -66,6 +66,7 @@ Les généralisations de l'implication aux degrés de vérité, par familles S e
 - [[Implication de type R]]
 - [[Implication de Gödel]]
 - [[Implication de Goguen]]
+- [[Implication de Rescher-Gaines]]
 - [[Comparaison des implications floues]]
 
 ## 6. Inclusions

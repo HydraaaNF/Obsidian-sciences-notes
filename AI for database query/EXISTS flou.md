@@ -31,4 +31,4 @@ $$
 $$
 
 # Remarque
-Voir [[SQLf]]. L'évaluation de `ANY` et `ALL` s'appuie sur `EXISTS` : [[ANY flou]], [[ALL flou]].
+L'évaluation de `ANY` et `ALL` s'appuie sur `EXISTS` : [[ANY flou]], [[ALL flou]].

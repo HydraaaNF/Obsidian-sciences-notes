@@ -20,7 +20,7 @@ On rappelle schématiquement les implications entre les différents types de con
 
 $$\begin{array}{c} \left(\xrightarrow{L^p}\right) \\[6pt] \Downarrow \\[6pt] \left(\xrightarrow{\text{p.s.}}\right) \;\implies\; \left(\xrightarrow{\mathbb{P}}\right) \;\implies\; \left(\xrightarrow{\mathcal{L}}\right) \end{array}$$
 
-Autrement dit, la [[Convergence en moyenne d'ordre p|convergence en moyenne d'ordre $p$]] implique la convergence en probabilité, la [[Convergence presque sûre|convergence presque sûre]] implique la convergence en probabilité, et la convergence en probabilité implique la [[Convergence en loi|convergence en loi]]. Un [[Estimateur fortement convergent|estimateur fortement convergent]] est donc convergent.
+Autrement dit, la [[Convergence en moyenne d'ordre p|convergence en moyenne d'ordre]] $p$ implique la convergence en probabilité, la [[Convergence presque sûre|convergence presque sûre]] implique la convergence en probabilité, et la convergence en probabilité implique la [[Convergence en loi|convergence en loi]]. Un [[Estimateur fortement convergent|estimateur fortement convergent]] est donc convergent.
 
 # Exemple
 

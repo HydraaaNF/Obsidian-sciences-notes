@@ -119,7 +119,7 @@ Il s'agit de déterminer la quantité notée $\overline{R}$. Comme il y a existe
 
 $$\begin{aligned} \overline{\lambda} &= \sum_{j \in \mathbb{N}} \lambda(j) \pi_j \\ &= \lambda \sum_{j \in \mathbb{N}} \pi_j \\ &= \lambda \end{aligned}$$
 
-ce qui est logique ; attention toutefois, ce calcul ne donnerait pas $\lambda$ si la file était limitée : c'est le cas par exemple de la file $M/M/1/K$, dont le calcul est fait dans l'étude plus générale de la [[File M-M-n-K|file $M/M/n/K$]].
+ce qui est logique ; attention toutefois, ce calcul ne donnerait pas $\lambda$ si la file était limitée : c'est le cas par exemple de la file $M/M/1/K$, dont le calcul est fait dans l'étude plus générale de la [[File M-M-n-K|file M/M/n/K]].
 
 La formule de Little nous donne $\mathbb{E}(N_\infty) = \overline{\lambda} \times \overline{R}$, donc
 

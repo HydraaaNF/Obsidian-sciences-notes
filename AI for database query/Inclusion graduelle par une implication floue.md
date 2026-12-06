@@ -10,7 +10,7 @@ $$
 # Propriétés
 La sémantique dépend du type d'implication ([[Implication de type S]] ou [[Implication de type R]]). Si $E \subset F$ au sens de Zadeh ([[Inclusion de Zadeh]]) :
 - $\deg(E \subset F) = 1$ si une **R-implication** est utilisée ;
-- $\deg(E \subset F)$ n'est pas nécessairement égal à $1$ avec une **S-implication**. Pour [[Implication de Kleene-Dienes|$\Rightarrow_{KD}$]] et [[Implication de Reichenbach|$\Rightarrow_{Rb}$]] : $\deg(E \subset F) = 1 \iff \operatorname{supp}(E) \subset \operatorname{noyau}(F)$.
+- $\deg(E \subset F)$ n'est pas nécessairement égal à $1$ avec une **S-implication**. Pour l'[[Implication de Kleene-Dienes]] ($\Rightarrow_{KD}$) et l'[[Implication de Reichenbach]] ($\Rightarrow_{Rb}$) : $\deg(E \subset F) = 1 \iff \operatorname{supp}(E) \subset \operatorname{noyau}(F)$.
 
 # Exemple
 Soient $E_1 = \{0{,}4/a,\; 0{,}7/b\}$, $E_2 = \{1/a,\; 0{,}9/b,\; 0{,}4/c\}$ et $F = \{1/a,\; 1/b,\; 0{,}5/c\}$. On a $E_1 \subset F$ et $E_2 \subset F$ au sens de Zadeh.

@@ -18,4 +18,4 @@ p \Rightarrow_{Lu} q =
 $$
 
 # Remarque
-C'est la **seule** de ces implications floues qui soit à la fois une [[Implication de type S]] et une [[Implication de type R]]. Voir [[Norme et conorme de Łukasiewicz]] et [[Comparaison des implications floues]].
+C'est la **seule** de ces implications floues qui soit à la fois une [[Implication de type S]] et une [[Implication de type R]].

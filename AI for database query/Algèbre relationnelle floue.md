@@ -4,7 +4,7 @@ L'**algèbre relationnelle floue** généralise l'algèbre relationnelle aux [[R
 # Propriétés
 Deux familles d'opérateurs :
 - les **opérateurs ensemblistes** : [[Produit cartésien de relations floues]], [[Union de relations floues]], [[Intersection de relations floues]], [[Différence de relations floues]] ;
-- les **opérateurs relationnels** : [[Sélection floue]], [[Projection floue]], [[Jointure floue]], [[Division de relations floues]] (voir aussi [[Division relationnelle]] pour le cas classique).
+- les **opérateurs relationnels** : [[Sélection floue]], [[Projection floue]], [[Jointure floue]], [[Division de relations floues]].
 
 Une relation classique étant une relation floue dont tous les n-uplets ont le degré $1$, ces opérateurs redonnent les opérateurs classiques sur les relations classiques.
 

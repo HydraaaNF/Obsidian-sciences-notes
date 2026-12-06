@@ -27,7 +27,7 @@ $$\widehat{\sigma^2} = \frac{1}{n} \sum_{i=1}^n (X_i - m)^2.$$
 
 Cet estimateur est en effet le meilleur dans ce contexte : il est [[Estimateur fortement convergent|fortement convergent]], [[Biais d'un estimateur|sans biais]] et précis au sens de la [[Distance en moyenne d'ordre p|distance en moyenne quadratique]] car [[Estimateur efficace|efficace]]. De plus, il satisfait à la contrainte de la procédure rappelée plus haut : aucun paramètre inconnu n'intervient dans la définition de $\widehat{\sigma^2}$.
 
-2. Pour déterminer la loi d'une fonction de $\widehat{\sigma^2}$, on remarque que $\widehat{\sigma^2}$ est une somme de $n$ carrés de variables aléatoires [[Loi gaussienne|gaussiennes]] i.i.d., ce qui fait penser à la définition d'une variable du [[Loi du chi-deux|$\chi_n^2$]]. Il faut pour cela que les variables gaussiennes en question soient centrées réduites, d'où l'introduction de
+2. Pour déterminer la loi d'une fonction de $\widehat{\sigma^2}$, on remarque que $\widehat{\sigma^2}$ est une somme de $n$ carrés de variables aléatoires [[Loi gaussienne|gaussiennes]] i.i.d., ce qui fait penser à la définition d'une variable de [[Loi du chi-deux|loi du chi-deux]] $\chi_n^2$. Il faut pour cela que les variables gaussiennes en question soient centrées réduites, d'où l'introduction de
 
 $$\sum_{i=1}^n \left( \frac{X_i - m}{\sigma} \right)^2.$$
 

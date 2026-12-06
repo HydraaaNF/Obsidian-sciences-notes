@@ -11,8 +11,6 @@ Un ensemble flou est :
 
 **Interface symbolique / numérique.** Les ensembles flous fournissent une interface entre le **symbolique** (les termes du langage naturel) et le **numérique** (les degrés d'appartenance).
 
-Voir aussi : [[Support d'un ensemble flou]], [[Noyau d'un ensemble flou]], [[Coupe de niveau alpha]].
-
 # Remarque
 **Notation.** Ensembles classiques : $A$, $B$, … ; ensembles flous : $E$, $F$, … L'univers $X$ reste toujours classique.
 

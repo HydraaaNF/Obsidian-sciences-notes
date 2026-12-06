@@ -18,6 +18,3 @@ Avec le comparateur flou $\gg$ (« nettement supérieur à ») :
 ```sql
 SELECT dep FROM Emp GROUP BY dep HAVING avg(salaire) >> 3000
 ```
-
-# Remarque
-Voir [[SQLf]] et [[Bloc multirelation de SQLf]].

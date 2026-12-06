@@ -1,3 +1,9 @@
+# Définition
+L'**algèbre de Boole** est une structure munie de deux opérations, la conjonction $\wedge$ et la disjonction $\vee$, d'un complément $\bar{x}$ et de deux éléments particuliers $0$ et $1$. Elle vérifie notamment :
+- **idempotence** : $x \wedge x = x$ et $x \vee x = x$ ;
+- **non-contradiction** : $x \wedge \bar{x} = 0$ ;
+- **tiers exclu** : $x \vee \bar{x} = 1$.
+
 # Propriétés
 Il est **impossible** de trouver un couple (t-norme, t-conorme) qui préserve toutes les propriétés de l'algèbre de Boole. En particulier, d'une part l'**idempotence**, d'autre part la **non-contradiction** et le **tiers exclu**, sont incompatibles.
 
