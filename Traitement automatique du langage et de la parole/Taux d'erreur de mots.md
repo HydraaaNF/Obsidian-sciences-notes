@@ -2,7 +2,7 @@
 
 # Définition
 
-Le taux d'erreur de mots (WER, de l'anglais *word error rate*) est la [[Distance de Levenshtein|distance d'édition]] au niveau des mots entre une hypothèse de traduction et une référence, normalisée par la longueur de la référence :
+Le taux d'erreur de mots (WER, de l'anglais *word error rate*) est la [[Distance de Levenshtein|distance d'édition]] au niveau des mots entre une hypothèse de traduction et une traduction de référence, toutes deux dans la langue cible, normalisée par la longueur de la référence :
 
 $$
 \text{WER} = \frac{S + D + I}{N}
